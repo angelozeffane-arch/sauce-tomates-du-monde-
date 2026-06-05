@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 Sauces Tomate du Monde</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0C0C;
+    --bg2: #141414;
+    --bg3: #1C1C1C;
+    --white: #F0EDE8;
+    --white-dim: #A8A49E;
+    --white-faint: #5A5650;
+    --line: rgba(255,255,255,0.07);
+    --line2: rgba(255,255,255,0.12);
+    --accent: #E8E0D0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--bg2);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--white-faint);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  header h1 em {
+    color: var(--white-dim);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .header-sub {
+    font-size: 1rem;
+    color: var(--white-faint);
+    margin-top: 0.8rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .header-line {
+    width: 40px;
+    height: 1px;
+    background: var(--white-faint);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ── GRID INDEX ── */
+  .index-section {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    color: var(--white-faint);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .recipe-card {
+    background: var(--bg);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .recipe-card:hover { background: var(--bg3); }
+  .recipe-card:hover .card-arrow { opacity: 1; }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--white-faint);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .card-origin {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--white-faint);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .card-desc {
+    font-size: 0.83rem;
+    color: var(--white-dim);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+  }
+  .card-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--bg3);
+    color: var(--white-faint);
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--line2);
+  }
+  .card-arrow {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    color: var(--white-dim);
+  }
+
+  /* ── DETAIL ── */
+  #detail-view { display: none; min-height: 100vh; }
+
+  .detail-header {
+    background: var(--bg2);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .back-btn {
+    background: none;
+    border: 1px solid var(--line2);
+    color: var(--white-dim);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .back-btn:hover { border-color: var(--white); color: var(--white); }
+
+  .detail-header-info { flex: 1; }
+  .detail-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--white-faint);
+    letter-spacing: 0.3em;
+    margin-bottom: 0.4rem;
+  }
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2.1rem);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .detail-desc {
+    font-style: italic;
+    color: var(--white-dim);
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+  }
+
+  .detail-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+  }
+  @media(max-width:700px) {
+    .detail-body { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* Ingredients */
+  .ingredients-panel h3, .steps-panel h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-bottom: 1.2rem;
+  }
+  .servings-control {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 0.8rem;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+  }
+  .servings-control label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    flex: 1;
+  }
+  .servings-btn {
+    background: var(--bg3);
+    color: var(--white);
+    border: 1px solid var(--line2);
+    width: 28px; height: 28px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .servings-btn:hover { background: var(--white); color: var(--bg); }
+  #servings-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-width: 30px;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .ingredient-list { list-style: none; }
+  .ingredient-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    gap: 1rem;
+  }
+  .ingredient-item:last-child { border-bottom: none; }
+  .ing-name {
+    font-size: 0.9rem;
+    color: var(--white-dim);
+    flex: 1;
+    line-height: 1.4;
+  }
+  .ing-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--white);
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--bg2);
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--line);
+  }
+
+  .notes-box {
+    margin-top: 1.5rem;
+    background: var(--bg2);
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+  }
+  .notes-box h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-bottom: 0.8rem;
+  }
+  .notes-box p {
+    font-size: 0.82rem;
+    color: var(--white-faint);
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* Steps */
+  .step-item {
+    border: 1px solid var(--line);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step-item.active { border-color: var(--line2); }
+  .step-item.done { opacity: 0.45; }
+  .step-item.done .step-num { color: #5a9; }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    background: var(--bg2);
+    transition: background 0.15s;
+  }
+  .step-item.active .step-header { background: var(--bg3); }
+
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--bg3);
+    color: var(--white-dim);
+    border: 1px solid var(--line2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .step-title-text {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .step-item.done .step-title-text { text-decoration: line-through; color: var(--white-faint); }
+  .timer-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--white-faint);
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    padding: 0.1rem 0.4rem;
+  }
+
+  .step-body {
+    padding: 0.9rem 1rem 1rem 3.5rem;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    display: none;
+  }
+  .step-item.active .step-body { display: block; }
+  .step-body p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--white-dim);
+    margin-bottom: 1rem;
+  }
+
+  /* Timer */
+  .timer-section {
+    background: var(--bg2);
+    border: 1px solid var(--line2);
+    padding: 1rem;
+    text-align: center;
+  }
+  .timer-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 2.2rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin: 0.3rem 0;
+    font-weight: 300;
+  }
+  .timer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-bottom: 0.8rem;
+  }
+  .timer-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .timer-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line2);
+    background: none;
+    color: var(--white-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timer-btn:hover, .timer-btn.primary { background: var(--white); border-color: var(--white); color: var(--bg); }
+  .timer-btn.danger:hover { border-color: #c85050; color: #c85050; }
+  .timer-progress {
+    height: 2px;
+    background: var(--line2);
+    margin-top: 0.8rem;
+    overflow: hidden;
+  }
+  .timer-progress-bar {
+    height: 100%;
+    background: var(--white);
+    width: 0%;
+    transition: width 1s linear;
+  }
+
+  .step-done-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    background: none;
+    color: var(--white-faint);
+    border: 1px solid var(--line2);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: block;
+    margin-top: 0.8rem;
+  }
+  .step-done-btn:hover { border-color: #5a9; color: #5a9; }
+
+  .recipe-nav {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .recipe-nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    background: none;
+    color: var(--white-faint);
+    border: 1px solid var(--line2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .recipe-nav-btn:hover { border-color: var(--white); color: var(--white); }
+  .recipe-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  #toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--white);
+    color: var(--bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.8rem 1.5rem;
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    background: var(--bg2);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--white-faint);
+    text-transform: uppercase;
+    border-top: 1px solid var(--line);
+  }
+
+  @media(max-width:600px) {
+    .detail-body { padding: 1.5rem 1rem; }
+    .recipe-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ INDEX ══════════ -->
+<div id="index-view">
+  <header>
+    <div class="header-label">Cuisine du Monde — Épices & Techniques</div>
+    <h1>13 Sauces <em>Tomate du Monde</em></h1>
+    <div class="header-sub">13 pays, 13 profils aromatiques, process détaillés</div>
+    <div class="header-line"></div>
+  </header>
+
+  <section class="index-section">
+    <div class="section-title">Sélectionner une recette</div>
+    <div class="recipe-grid" id="recipe-grid"></div>
+  </section>
+</div>
+
+<!-- ══════════ DETAIL ══════════ -->
+<div id="detail-view">
+  <div class="detail-header">
+    <button class="back-btn" onclick="showIndex()">← Retour</button>
+    <div class="detail-header-info">
+      <div class="detail-num" id="d-num"></div>
+      <div class="detail-title" id="d-title"></div>
+      <div class="detail-desc" id="d-desc"></div>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="ingredients-panel">
+      <h3>Ingrédients</h3>
+      <div class="servings-control">
+        <label>Portions ×</label>
+        <button class="servings-btn" onclick="changeServings(-1)">−</button>
+        <span id="servings-val">1</span>
+        <button class="servings-btn" onclick="changeServings(1)">+</button>
+      </div>
+      <ul class="ingredient-list" id="ing-list"></ul>
+      <div class="notes-box" id="notes-box" style="display:none">
+        <h4>Notes</h4>
+        <p id="notes-text"></p>
+      </div>
+    </div>
+
+    <div class="steps-panel">
+      <h3>Étapes</h3>
+      <div id="steps-list"></div>
+    </div>
+  </div>
+
+  <div class="recipe-nav">
+    <button class="recipe-nav-btn" id="prev-btn" onclick="navigateRecipe(-1)">← Recette précédente</button>
+    <button class="recipe-nav-btn" id="next-btn" onclick="navigateRecipe(1)">Recette suivante →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>13 Sauces Tomate du Monde — Cuisine Internationale</footer>
+
+<script>
+const RECIPES = [
+  {
+    num:"01", title:"Sauce Tomate Napolitaine", origin:"Italie — Naples", tag:"Classique",
+    desc:"San Marzano, basilic frais, cuisson courte.",
+    fullDesc:"La mère de toutes les sauces tomate. San Marzano, basilic frais, cuisson courte. La simplicité absolue du Sud de l'Italie.",
+    ingredients:[
+      {name:"Tomates San Marzano entières pelées (boîte)",amount:800,unit:"g"},
+      {name:"Ail écrasé entier",amount:4,unit:""},
+      {name:"Huile d'olive extra vierge",amount:60,unit:"ml"},
+      {name:"Basilic frais (feuilles entières)",amount:15,unit:"g"},
+      {name:"Sucre",amount:5,unit:"g"},
+      {name:"Sel fin",amount:8,unit:"g"},
+    ],
+    steps:[
+      {title:"Écraser les tomates à la main",text:"Écraser les tomates une par une à la main dans un bol. Jamais au mixeur — la texture doit être irrégulière avec des morceaux. C'est la règle napolitaine.",timer:0},
+      {title:"Revenir l'ail",text:"Chauffer l'huile d'olive à feu moyen. Ajouter l'ail entier écrasé. Revenir jusqu'à coloration dorée légère sans brûler. Retirer l'ail ou laisser selon préférence.",timer:180},
+      {title:"Ajouter les tomates",text:"Verser les tomates écrasées dans l'huile chaude. Ajouter le sucre + le sel. Mélanger.",timer:0},
+      {title:"Cuisson courte 20 min",text:"Cuire à feu vif 5 min puis feu moyen 15 min. La sauce doit rester vive, brillante, pas trop réduite. La cuisson courte préserve la fraîcheur de la tomate.",timer:1200},
+      {title:"Finir avec le basilic",text:"Hors du feu, ajouter les feuilles de basilic entières. Jamais pendant la cuisson — le basilic se cuit avec la chaleur résiduelle uniquement.",timer:0},
+    ],
+    notes:"San Marzano obligatoire — moins d'eau, plus de chair, moins d'acidité. Les tomates ordinaires donnent une sauce aqueuse.\n\nJamais de mixeur — la texture irrégulière est la signature napolitaine.\n\nUsage : Pizza napoletana, pasta al pomodoro, parmigiana."
+  },
+  {
+    num:"02", title:"Salsa Roja Mexicaine", origin:"Mexique", tag:"Fumée",
+    desc:"Piments ancho rôtis, chipotle, chocolat noir.",
+    fullDesc:"Tomates rôties, piments séchés, cumin, chocolat noir. Profondeur, fumée, chaleur douce.",
+    ingredients:[
+      {name:"Tomates roma rôties au four",amount:600,unit:"g"},
+      {name:"Piments ancho séchés (réhydratés 20 min)",amount:3,unit:""},
+      {name:"Piments chipotle en sauce adobo",amount:2,unit:""},
+      {name:"Oignon blanc rôti entier",amount:1,unit:""},
+      {name:"Gousses d'ail rôties",amount:4,unit:""},
+      {name:"Cumin moulu",amount:5,unit:"g"},
+      {name:"Origan mexicain séché",amount:3,unit:"g"},
+      {name:"Chocolat noir 70% (finition)",amount:20,unit:"g"},
+      {name:"Huile végétale",amount:30,unit:"ml"},
+    ],
+    steps:[
+      {title:"Rôtir les légumes à 230°C",text:"Couper l'oignon en deux. Rôtir oignon + ail + tomates à 230°C pendant 25 min jusqu'à carbonisation légère sur les bords. C'est ce qui donne la profondeur fumée.",timer:1500},
+      {title:"Réhydrater les piments ancho",text:"Réhydrater les piments ancho dans de l'eau chaude 20 min. Retirer tiges et graines.",timer:1200},
+      {title:"Mixer tous les ingrédients",text:"Dans un mixeur : tomates rôties + oignon + ail + piments ancho + chipotle + cumin + origan. Mixer 2 min jusqu'à sauce lisse.",timer:120},
+      {title:"Frire la sauce 5 min",text:"Chauffer l'huile à feu vif. Verser la sauce d'un coup — elle doit éclabousser et frémir vivement. Frire en remuant constamment 5 min. C'est la technique mexicaine qui intensifie les saveurs.",timer:300},
+      {title:"Réduire et finir au chocolat",text:"Réduire à feu moyen 15 min. Hors du feu, incorporer le chocolat noir râpé. Rectifier sel. La sauce doit être épaisse et brillante.",timer:900},
+    ],
+    notes:"Rôtir les légumes à sec dans une poêle en fonte ou sur la flamme — la carbonisation légère est voulue.\n\nChocolat noir en finition — 20g seulement pour arrondir l'amertume des piments.\n\nUsage : Enchiladas, tacos, viandes braisées, œufs rancheros."
+  },
+  {
+    num:"03", title:"Sauce Tomate Marocaine", origin:"Maroc", tag:"Épicée",
+    desc:"Harissa, cumin, citron confit, coriandre fraîche.",
+    fullDesc:"Tomates, cumin, harissa, coriandre fraîche, citron confit. Chaleur douce et parfumée du Maghreb.",
+    ingredients:[
+      {name:"Tomates fraîches mûres concassées",amount:700,unit:"g"},
+      {name:"Oignon rouge émincé finement",amount:1,unit:""},
+      {name:"Gousses d'ail hachées",amount:4,unit:""},
+      {name:"Harissa maison ou de qualité",amount:20,unit:"g"},
+      {name:"Cumin moulu",amount:6,unit:"g"},
+      {name:"Paprika fumé",amount:4,unit:"g"},
+      {name:"Curcuma",amount:3,unit:"g"},
+      {name:"Citron confit haché (peau seulement)",amount:30,unit:"g"},
+      {name:"Coriandre fraîche hachée",amount:20,unit:"g"},
+      {name:"Huile d'olive",amount:40,unit:"ml"},
+    ],
+    steps:[
+      {title:"Suer l'oignon 10 min",text:"Chauffer l'huile à feu moyen. Faire suer l'oignon à feu doux 10 min jusqu'à fondant translucide. Ajouter l'ail les 2 dernières minutes.",timer:600},
+      {title:"Toréfier les épices",text:"Ajouter cumin + paprika fumé + curcuma dans la matière grasse. Faire toréfier 1 min en remuant — elles doivent embaumer sans brûler.",timer:60},
+      {title:"Ajouter harissa et tomates",text:"Ajouter la harissa + les tomates concassées. Mélanger. Monter à ébullition.",timer:0},
+      {title:"Réduire 25 min",text:"Cuire à feu moyen 25 min jusqu'à sauce épaisse et concentrée. Remuer régulièrement.",timer:1500},
+      {title:"Citron confit et coriandre",text:"Hors du feu, incorporer le citron confit haché finement + la coriandre. Rectifier sel.",timer:0},
+    ],
+    notes:"Citron confit = clé de voûte — utiliser uniquement la peau, jamais la pulpe trop acide. Rincer avant utilisation.\n\nHarissa maison si possible — les industrielles sont souvent trop acides.\n\nUsage : Chakchouka, poisson tagine, kefta, merguez, couscous."
+  },
+  {
+    num:"04", title:"Sauce Tomate Indienne", origin:"Inde du Sud", tag:"Tadka",
+    desc:"Tadka moutarde noire, feuilles de curry, tamarin, coco.",
+    fullDesc:"Inde du Sud. Graines de moutarde, curry frais, lait de coco, tamarin. Aigre, épicée, parfumée.",
+    ingredients:[
+      {name:"Tomates fraîches hachées",amount:600,unit:"g"},
+      {name:"Lait de coco entier",amount:200,unit:"ml"},
+      {name:"Pâte de tamarin",amount:15,unit:"g"},
+      {name:"Graines de moutarde noire",amount:8,unit:"g"},
+      {name:"Feuilles de curry fraîches",amount:10,unit:"g"},
+      {name:"Piments verts oiseaux émincés",amount:2,unit:""},
+      {name:"Curcuma",amount:5,unit:"g"},
+      {name:"Coriandre moulue",amount:6,unit:"g"},
+      {name:"Gousses d'ail écrasées",amount:4,unit:""},
+      {name:"Huile de coco ou ghee",amount:30,unit:"ml"},
+    ],
+    steps:[
+      {title:"Tadka : moutarde, curry, piment",text:"Chauffer l'huile à feu vif jusqu'à fumée légère. Ajouter les graines de moutarde — elles doivent éclater immédiatement. Ajouter aussitôt les feuilles de curry + piments. Frémir 30 secondes.",timer:30},
+      {title:"Ail et épices",text:"Ajouter l'ail écrasé + curcuma + coriandre moulue. Faire toréfier 1 min en remuant.",timer:60},
+      {title:"Cuire les tomates 15 min",text:"Ajouter les tomates hachées. Cuire à feu moyen 15 min en remuant régulièrement jusqu'à réduction de moitié.",timer:900},
+      {title:"Lait de coco et tamarin",text:"Incorporer le lait de coco + la pâte de tamarin. Mélanger et laisser mijoter 10 min. La sauce doit être onctueuse, orangée, légèrement acide.",timer:600},
+      {title:"Rectifier et servir",text:"Rectifier sel et équilibre aigre-épicé. Servir immédiatement — ne pas trop réchauffer pour préserver les arômes du lait de coco.",timer:0},
+    ],
+    notes:"Graines de moutarde noire : les faire éclater dans l'huile chaude AVANT tout autre ingrédient — principe du tadka, base de la cuisine du Sud de l'Inde.\n\nFeuilles de curry fraîches incomparables aux sèches.\n\nUsage : Curry de légumes, dal, poisson, riz basmati."
+  },
+  {
+    num:"05", title:"Sauce Tomate Éthiopienne", origin:"Éthiopie", tag:"Berbéré",
+    desc:"Berbéré, niter kibbeh, oignons caramélisés 45 min.",
+    fullDesc:"Tomates, berbéré, niter kibbeh, oignons caramélisés longtemps. Sauce puissante aux épices anciennes.",
+    ingredients:[
+      {name:"Tomates concassées",amount:600,unit:"g"},
+      {name:"Gros oignons rouges émincés",amount:2,unit:""},
+      {name:"Berbéré (mélange d'épices éthiopien)",amount:30,unit:"g"},
+      {name:"Niter kibbeh (beurre clarifié épicé) ou ghee",amount:60,unit:"g"},
+      {name:"Gousses d'ail hachées",amount:5,unit:""},
+      {name:"Gingembre frais râpé",amount:15,unit:"g"},
+      {name:"Vin rouge sec",amount:100,unit:"ml"},
+    ],
+    steps:[
+      {title:"Suer les oignons à sec 15 min",text:"Dans une cocotte sèche SANS matière grasse, faire suer les oignons à feu moyen en remuant constamment 15 min. Ils doivent ramollir complètement.",timer:900},
+      {title:"Caraméliser 30 min au beurre épicé",text:"Ajouter le niter kibbeh. Continuer à caraméliser 30 min à feu doux en remuant toutes les 5 min. Les oignons doivent devenir une confiture brun-dorée.",timer:1800},
+      {title:"Berbéré, ail, gingembre",text:"Ajouter l'ail + gingembre + berbéré. Faire toréfier 3 min en remuant. L'odeur doit être intense et chaude.",timer:180},
+      {title:"Déglacer au vin rouge",text:"Déglacer avec le vin rouge. Gratter les sucs. Laisser réduire de moitié.",timer:300},
+      {title:"Tomates et réduction finale",text:"Ajouter les tomates. Cuire à feu moyen 20 min jusqu'à sauce très épaisse et concentrée. Rectifier sel.",timer:1200},
+    ],
+    notes:"Berbéré maison : piments séchés + fenugrec + coriandre + cardamome noire + cannelle + clou de girofle.\n\nCaraméliser les oignons 45 min minimum — ils doivent fondre totalement.\n\nUsage : Doro wat (poulet), misir wat (lentilles), injera."
+  },
+  {
+    num:"06", title:"Sauce Tomate Géorgienne", origin:"Géorgie", tag:"Caucasien",
+    desc:"Noix, fenugrec bleu, safran, herbes fraîches.",
+    fullDesc:"Géorgie. Tomates, noix, fenugrec bleu, coriandre fraîche, safran. La sauce caucasienne aux arômes uniques.",
+    ingredients:[
+      {name:"Tomates fraîches pelées épépinées",amount:600,unit:"g"},
+      {name:"Noix de Grenoble moulues finement",amount:80,unit:"g"},
+      {name:"Fenugrec bleu moulu (utskho suneli)",amount:8,unit:"g"},
+      {name:"Coriandre moulue",amount:4,unit:"g"},
+      {name:"Safran (infusé dans 30ml eau chaude)",amount:0.5,unit:"g"},
+      {name:"Gousses d'ail",amount:4,unit:""},
+      {name:"Coriandre fraîche",amount:20,unit:"g"},
+      {name:"Persil plat frais",amount:20,unit:"g"},
+      {name:"Vinaigre de vin blanc",amount:30,unit:"ml"},
+      {name:"Huile de noix",amount:30,unit:"ml"},
+    ],
+    steps:[
+      {title:"Infuser le safran",text:"Infuser le safran dans 30ml d'eau chaude 15 min. Réserver.",timer:900},
+      {title:"Mixer noix, ail et épices",text:"Mixer les noix + ail + fenugrec bleu + coriandre moulue avec un peu d'eau jusqu'à pâte lisse. C'est la base épaississante géorgienne.",timer:0},
+      {title:"Cuire les tomates",text:"Chauffer l'huile de noix à feu moyen. Ajouter les tomates concassées. Cuire 15 min jusqu'à réduction.",timer:900},
+      {title:"Incorporer la pâte de noix et safran",text:"Incorporer la pâte de noix dans les tomates. Ajouter le safran infusé + vinaigre. Cuire 10 min à feu doux. La sauce épaissit naturellement.",timer:600},
+      {title:"Finir avec les herbes fraîches",text:"Hors du feu, ajouter coriandre + persil hachés finement. Rectifier sel et vinaigre. Servir tiède.",timer:0},
+    ],
+    notes:"Fenugrec bleu (utskho suneli) — l'épice signature de la cuisine géorgienne. Chercher dans les épiceries caucasiennes ou online.\n\nLes noix moulues épaississent la sauce naturellement — technique ancestrale géorgienne.\n\nUsage : Poulet satsivi, légumes rôtis, khachapuri."
+  },
+  {
+    num:"07", title:"Sauce Tomate Thaïe", origin:"Thaïlande", tag:"Curry",
+    desc:"Curry rouge, lemongrass, kaffir, sauce poisson.",
+    fullDesc:"Thaïlande. Curry rouge, lemongrass, feuilles de kaffir, sauce poisson. Fraîche, citronnée, équilibrée.",
+    ingredients:[
+      {name:"Tomates cerise coupées en deux",amount:500,unit:"g"},
+      {name:"Pâte de curry rouge thaï",amount:40,unit:"g"},
+      {name:"Lait de coco entier",amount:200,unit:"ml"},
+      {name:"Tiges de lemongrass écrasées",amount:2,unit:""},
+      {name:"Feuilles de kaffir lime",amount:6,unit:""},
+      {name:"Sauce poisson (nam pla)",amount:20,unit:"ml"},
+      {name:"Sucre de palme ou cassonade",amount:15,unit:"g"},
+      {name:"Jus de citron vert frais",amount:30,unit:"ml"},
+      {name:"Feuilles de basilic thaï",amount:20,unit:"g"},
+      {name:"Huile de coco",amount:30,unit:"ml"},
+    ],
+    steps:[
+      {title:"Frire la pâte de curry",text:"Chauffer l'huile de coco à feu moyen. Faire frire la pâte de curry rouge 2 min en remuant jusqu'à huile rouge et odeur intense.",timer:120},
+      {title:"Lemongrass et kaffir",text:"Ajouter le lemongrass écrasé + les feuilles de kaffir. Faire revenir 1 min.",timer:60},
+      {title:"Ajouter le lait de coco",text:"Verser le lait de coco en remuant. Laisser frémir 5 min.",timer:300},
+      {title:"Tomates, sauce poisson, sucre de palme",text:"Ajouter les tomates cerise + sauce poisson + sucre de palme. Cuire 10 min à feu moyen.",timer:600},
+      {title:"Citron vert et basilic thaï",text:"Hors du feu, retirer le lemongrass. Ajouter jus de citron vert + basilic thaï déchiré. Ajuster l'équilibre sucré-salé-acide-épicé.",timer:0},
+    ],
+    notes:"Équilibre des 4 saveurs thaïes : sucré + salé + acide + épicé. Ajuster à chaque fin de cuisson.\n\nLemongrass : utiliser uniquement le tiers inférieur blanc, écraser avec le dos d'un couteau. Retirer avant service.\n\nUsage : Curry de crevettes, tofu, poulet, soupe tom kha."
+  },
+  {
+    num:"08", title:"Sauce Tomate Andalouse", origin:"Espagne — Andalousie", tag:"Picada",
+    desc:"Picada amandes, pain frit, safran, Pimentón de La Vera.",
+    fullDesc:"Espagne du Sud. Tomates, poivrons rôtis, amandes, pain frit, safran. Sauce épaisse et rustique de l'Andalousie.",
+    ingredients:[
+      {name:"Tomates mûres concassées",amount:600,unit:"g"},
+      {name:"Poivrons rouges rôtis pelés",amount:2,unit:""},
+      {name:"Amandes entières toréfiées",amount:60,unit:"g"},
+      {name:"Tranches de pain rassis frit dans l'huile",amount:2,unit:""},
+      {name:"Safran espagnol (infusé 30ml eau)",amount:0.5,unit:"g"},
+      {name:"Gousses d'ail",amount:4,unit:""},
+      {name:"Paprika fumé Pimentón de La Vera",amount:10,unit:"g"},
+      {name:"Vinaigre de Xérès",amount:30,unit:"ml"},
+      {name:"Huile d'olive extra vierge espagnole",amount:60,unit:"ml"},
+    ],
+    steps:[
+      {title:"Infuser safran, frire le pain",text:"Infuser le safran dans 30ml d'eau chaude. Frire le pain dans l'huile jusqu'à doré. Réserver pain frit + huile.",timer:900},
+      {title:"Préparer la picada",text:"Mixer les amandes + pain frit + ail + un filet d'huile jusqu'à poudre granuleuse. C'est la picada.",timer:0},
+      {title:"Cuire tomates, poivrons, pimentón",text:"Dans la même huile à feu moyen, faire revenir tomates + poivrons rôtis 15 min. Ajouter le pimentón. Cuire 2 min.",timer:1020},
+      {title:"Incorporer la picada et le safran",text:"Incorporer la picada + le safran infusé. Mélanger. Cuire 10 min à feu doux. La sauce épaissit naturellement.",timer:600},
+      {title:"Finir au vinaigre de Xérès",text:"Ajouter le vinaigre de Xérès. Rectifier sel. La sauce doit être épaisse, rouge foncée, légèrement granuleuse.",timer:0},
+    ],
+    notes:"Picada — mélange amandes+pain+ail, technique épaississante andalouse ancestrale. Remplace toute fécule.\n\nPimentón de La Vera uniquement — fumé au bois de chêne, incomparable.\n\nUsage : Gambas al ajillo, poulet espagnol, riz valencien, romesco."
+  },
+  {
+    num:"09", title:"Sauce Tomate Bahianaise", origin:"Brésil — Bahia", tag:"Dendê",
+    desc:"Huile de dendê, malagueta, lait de coco. Afro-brésilien.",
+    fullDesc:"Brésil. Tomates, dendê (huile de palme rouge), piment malagueta, coriandre, lait de coco. Sauce afro-brésilienne de Bahia.",
+    ingredients:[
+      {name:"Tomates fraîches hachées",amount:600,unit:"g"},
+      {name:"Huile de dendê (palme rouge)",amount:40,unit:"ml"},
+      {name:"Piments malagueta frais (ou piri-piri)",amount:3,unit:""},
+      {name:"Lait de coco entier",amount:200,unit:"ml"},
+      {name:"Oignon jaune émincé",amount:1,unit:""},
+      {name:"Gousses d'ail hachées",amount:4,unit:""},
+      {name:"Coriandre fraîche hachée",amount:25,unit:"g"},
+      {name:"Jus de citron vert",amount:20,unit:"ml"},
+      {name:"Cumin moulu",amount:5,unit:"g"},
+    ],
+    steps:[
+      {title:"Suer oignon dans l'huile de dendê",text:"Chauffer l'huile de dendê à feu moyen. Faire suer l'oignon 8 min. Ajouter ail + piments émincés 2 min. L'huile de dendê teint tout en orange — c'est normal.",timer:600},
+      {title:"Tomates et cumin",text:"Ajouter le cumin + les tomates hachées. Cuire 15 min à feu moyen en remuant régulièrement.",timer:900},
+      {title:"Ajouter le lait de coco",text:"Incorporer le lait de coco. Laisser mijoter 10 min à feu doux. La sauce prend une couleur orange-rouge profonde.",timer:600},
+      {title:"Finir coriandre et citron vert",text:"Hors du feu, ajouter le jus de citron vert + la coriandre. Rectifier sel.",timer:0},
+    ],
+    notes:"Huile de dendê — l'huile de palme rouge non raffinée est l'âme de la cuisine bahianaise. Arôme boisé et fruité unique. Ne pas substituer.\n\nPiment malagueta — très piquant. Commencer par 1 seul.\n\nUsage : Moqueca de peixe, camarão, acarajé, vatapá."
+  },
+  {
+    num:"10", title:"Sauce Tomate Libanaise", origin:"Liban", tag:"Levantine",
+    desc:"Baharat, mélasse de grenade, pignons grillés.",
+    fullDesc:"Liban. Tomates, sept épices, grenade, mélasse de grenade, pignons grillés. Sauce levantine sucrée-acide.",
+    ingredients:[
+      {name:"Tomates concassées",amount:600,unit:"g"},
+      {name:"Baharat (7 épices libanaises)",amount:12,unit:"g"},
+      {name:"Mélasse de grenade",amount:40,unit:"ml"},
+      {name:"Oignon jaune haché finement",amount:1,unit:""},
+      {name:"Gousses d'ail hachées",amount:4,unit:""},
+      {name:"Pignons de pin toréfiés",amount:50,unit:"g"},
+      {name:"Persil plat haché",amount:20,unit:"g"},
+      {name:"Menthe fraîche hachée",amount:15,unit:"g"},
+      {name:"Huile d'olive",amount:40,unit:"ml"},
+    ],
+    steps:[
+      {title:"Toréfier les pignons",text:"Toréfier les pignons à sec dans une poêle 3 min jusqu'à dorés. Réserver.",timer:180},
+      {title:"Oignon, ail, baharat",text:"Chauffer l'huile à feu moyen. Faire suer l'oignon 8 min. Ajouter ail + baharat. Toréfier 1 min.",timer:540},
+      {title:"Cuire les tomates 20 min",text:"Ajouter les tomates. Cuire 20 min à feu moyen jusqu'à sauce épaisse et concentrée.",timer:1200},
+      {title:"Mélasse de grenade",text:"Ajouter la mélasse de grenade. Cuire 5 min. Ajuster l'équilibre sucré-acide selon goût.",timer:300},
+      {title:"Pignons, persil, menthe",text:"Hors du feu, ajouter les pignons + persil + menthe. Servir chaud. Les herbes doivent rester vives.",timer:0},
+    ],
+    notes:"Baharat maison : poivre noir + cannelle + coriandre + cardamome + cumin + noix de muscade + clou de girofle.\n\nMélasse de grenade — acide et sucrée à la fois, irremplaçable. En épicerie libanaise ou orientale.\n\nUsage : Kebbeh, viande hachée, riz levantain."
+  },
+  {
+    num:"11", title:"Sauce Tomate Péruvienne", origin:"Pérou", tag:"Andin",
+    desc:"Ají amarillo, rocoto, huacatay. Piments andins uniques.",
+    fullDesc:"Pérou. Tomates, ají amarillo, rocoto, huacatay (menthe noire). La sauce andine aux piments uniques au monde.",
+    ingredients:[
+      {name:"Tomates roma rôties",amount:500,unit:"g"},
+      {name:"Pâte d'ají amarillo",amount:40,unit:"g"},
+      {name:"Pâte de rocoto (ou piment rouge fort)",amount:20,unit:"g"},
+      {name:"Huacatay (menthe noire) haché ou en pâte",amount:15,unit:"g"},
+      {name:"Oignon rouge rôti",amount:1,unit:""},
+      {name:"Gousses d'ail rôties",amount:5,unit:""},
+      {name:"Cumin moulu",amount:5,unit:"g"},
+      {name:"Huile végétale neutre",amount:30,unit:"ml"},
+      {name:"Jus de citron vert",amount:20,unit:"ml"},
+    ],
+    steps:[
+      {title:"Rôtir les légumes",text:"Rôtir tomates + oignon + ail à 220°C pendant 20 min jusqu'à légère carbonisation.",timer:1200},
+      {title:"Frire les pâtes de piments",text:"Chauffer l'huile à feu moyen. Faire frire la pâte d'ají amarillo + rocoto 2 min en remuant. L'huile devient orange intense.",timer:120},
+      {title:"Ajouter les rôtis",text:"Ajouter tomates + oignon + ail rôtis + cumin. Mixer grossièrement ou écraser au pilon selon texture souhaitée.",timer:0},
+      {title:"Cuire 15 min",text:"Cuire 15 min à feu moyen jusqu'à sauce épaisse.",timer:900},
+      {title:"Huacatay et citron vert",text:"Hors du feu, incorporer le huacatay + jus de citron vert. Rectifier sel. Servir immédiatement — le huacatay s'oxyde rapidement.",timer:0},
+    ],
+    notes:"Ají amarillo — piment péruvien fruité et modérément piquant, couleur orange vif. En pâte en épiceries latino-américaines.\n\nHuacatay (menthe noire péruvienne) — entre menthe, anis et citron. Pas de substitut exact.\n\nUsage : Ceviche chaud, lomo saltado, ají de gallina."
+  },
+  {
+    num:"12", title:"Sauce Tomate Coréenne", origin:"Corée", tag:"Gochujang",
+    desc:"Gochujang, gochugaru, sauce soja, sésame grillé.",
+    fullDesc:"Corée. Tomates, gochujang, gochugaru, sauce soja, sésame. Umami puissant, chaleur douce et profonde.",
+    ingredients:[
+      {name:"Tomates concassées",amount:600,unit:"g"},
+      {name:"Gochujang (pâte de piment fermentée)",amount:50,unit:"g"},
+      {name:"Gochugaru (flocons de piment coréen)",amount:10,unit:"g"},
+      {name:"Sauce soja coréenne (ganjang)",amount:30,unit:"ml"},
+      {name:"Sucre brun",amount:15,unit:"g"},
+      {name:"Gingembre frais râpé",amount:20,unit:"g"},
+      {name:"Gousses d'ail râpées",amount:4,unit:""},
+      {name:"Huile de sésame grillé",amount:20,unit:"ml"},
+      {name:"Graines de sésame toréfiées",amount:15,unit:"g"},
+      {name:"Huile neutre",amount:20,unit:"ml"},
+    ],
+    steps:[
+      {title:"Revenir ail et gingembre",text:"Chauffer l'huile neutre à feu moyen. Faire revenir l'ail râpé + gingembre 2 min sans brûler.",timer:120},
+      {title:"Frire le gochujang et gochugaru",text:"Ajouter gochujang + gochugaru. Faire toréfier 2 min en remuant constamment. L'odeur doit être intense, fumée, légèrement caramélisée.",timer:120},
+      {title:"Tomates, sauce soja, sucre",text:"Ajouter les tomates + sauce soja + sucre brun. Mélanger. Porter à ébullition puis feu moyen.",timer:0},
+      {title:"Réduire 20 min",text:"Cuire 20 min à feu moyen. La sauce doit être épaisse, rouge sombre, brillante.",timer:1200},
+      {title:"Finir à l'huile de sésame",text:"Hors du feu, incorporer l'huile de sésame + les graines. Ne jamais chauffer l'huile de sésame. Rectifier sel et sucre.",timer:0},
+    ],
+    notes:"Gochujang — pâte fermentée de piment, soja et riz gluant. Profondeur umami irremplaçable. Pas de substitut.\n\nHuile de sésame en finition uniquement — elle perd tout son arôme à haute température.\n\nUsage : Bibimbap, tteokbokki, viande grillée, riz sauté."
+  },
+  {
+    num:"13", title:"Sauce Tomate Provençale", origin:"France — Provence", tag:"Herbes",
+    desc:"Anchois fondus, olives de Nice, câpres, vin blanc.",
+    fullDesc:"France du Sud. Tomates, herbes de Provence, anchois, olives noires, câpres, vin blanc. La sauce qui sent les garriques.",
+    ingredients:[
+      {name:"Tomates fraîches pelées épépinées concassées",amount:700,unit:"g"},
+      {name:"Filets d'anchois à l'huile écrasés",amount:4,unit:""},
+      {name:"Olives noires de Nice dénoyautées",amount:80,unit:"g"},
+      {name:"Câpres égouttées",amount:30,unit:"g"},
+      {name:"Vin blanc sec de Provence",amount:100,unit:"ml"},
+      {name:"Gousses d'ail écrasées",amount:4,unit:""},
+      {name:"Herbes de Provence sèches",amount:8,unit:"g"},
+      {name:"Feuilles de laurier",amount:3,unit:""},
+      {name:"Huile d'olive AOP Provence",amount:50,unit:"ml"},
+    ],
+    steps:[
+      {title:"Fondre les anchois dans l'huile",text:"Chauffer l'huile à feu doux. Ajouter les anchois écrasés + ail. Faire fondre les anchois 3 min en remuant — ils doivent complètement se dissoudre dans l'huile.",timer:180},
+      {title:"Herbes de Provence",text:"Monter à feu moyen. Ajouter les herbes de Provence + le laurier. Toréfier 1 min.",timer:60},
+      {title:"Déglacer au vin blanc",text:"Déglacer avec le vin blanc. Laisser réduire de moitié.",timer:300},
+      {title:"Cuire les tomates 25 min",text:"Ajouter les tomates. Cuire 25 min à feu moyen. La sauce doit être épaisse, concentrée, très parfumée.",timer:1500},
+      {title:"Olives et câpres",text:"Incorporer les olives coupées + câpres. Cuire 5 min. Retirer le laurier. Rectifier sel (attention aux anchois et câpres déjà salés).",timer:300},
+    ],
+    notes:"Anchois fondus dans l'huile — ils disparaissent complètement et donnent le sel et l'umami sans qu'on les détecte.\n\nOlives de Nice uniquement — petites, noires, légèrement amères.\n\nUsage : Ratatouille, poisson, agneau, pasta provençale."
+  },
+];
+
+// ── STATE ──
+let currentRecipe = 0, currentServings = 1, activeStep = 0, stepDone = [], timers = {};
+
+// ── INDEX ──
+function buildIndex() {
+  const grid = document.getElementById('recipe-grid');
+  grid.innerHTML = RECIPES.map((r, i) => `
+    <div class="recipe-card" onclick="showRecipe(${i})">
+      <div class="card-num">${r.num}</div>
+      <div class="card-title">${r.title}</div>
+      <div class="card-origin">${r.origin}</div>
+      <div class="card-desc">${r.desc}</div>
+      <span class="card-tag">${r.tag}</span>
+      <span class="card-arrow">→</span>
+    </div>
+  `).join('');
+}
+
+function showIndex() {
+  stopAllTimers();
+  document.getElementById('index-view').style.display = 'block';
+  document.getElementById('detail-view').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function showRecipe(idx) {
+  currentRecipe = idx;
+  currentServings = 1;
+  activeStep = 0;
+  stepDone = new Array(RECIPES[idx].steps.length).fill(false);
+  timers = {};
+  const r = RECIPES[idx];
+  document.getElementById('d-num').textContent = `Recette ${r.num} / 13 — ${r.origin}`;
+  document.getElementById('d-title').textContent = r.title;
+  document.getElementById('d-desc').textContent = r.fullDesc;
+  renderIngredients();
+  renderNotes();
+  renderSteps();
+  updateNav();
+  document.getElementById('index-view').style.display = 'none';
+  document.getElementById('detail-view').style.display = 'block';
+  document.getElementById('servings-val').textContent = 1;
+  window.scrollTo(0, 0);
+}
+
+// ── INGREDIENTS ──
+function renderIngredients() {
+  const r = RECIPES[currentRecipe];
+  document.getElementById('ing-list').innerHTML = r.ingredients.map(ing => {
+    const qty = ing.unit ? `${Math.round(ing.amount * currentServings * 10) / 10}${ing.unit}` : `× ${Math.round(ing.amount * currentServings * 10) / 10}`;
+    return `<li class="ingredient-item">
+      <span class="ing-name">${ing.name}</span>
+      <span class="ing-amount">${qty}</span>
+    </li>`;
+  }).join('');
+}
+
+function renderNotes() {
+  const r = RECIPES[currentRecipe];
+  const box = document.getElementById('notes-box');
+  const p = document.getElementById('notes-text');
+  if (r.notes) {
+    p.innerHTML = r.notes.replace(/\n\n/g, '<br><br>');
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function changeServings(delta) {
+  currentServings = Math.max(1, Math.min(20, currentServings + delta));
+  document.getElementById('servings-val').textContent = currentServings;
+  renderIngredients();
+}
+
+// ── STEPS ──
+function renderSteps() {
+  const r = RECIPES[currentRecipe];
+  const container = document.getElementById('steps-list');
+  container.innerHTML = r.steps.map((s, i) => {
+    const isDone = stepDone[i];
+    const isActive = i === activeStep;
+    const timerHTML = s.timer > 0 ? buildTimerHTML(i, s.timer) : '';
+    return `
+      <div class="step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" id="step-${i}">
+        <div class="step-header" onclick="toggleStep(${i})">
+          <div class="step-num">${isDone ? '✓' : i + 1}</div>
+          <div class="step-title-text">${s.title}</div>
+          ${s.timer > 0 ? `<span class="timer-badge">⏱ ${formatTime(s.timer)}</span>` : ''}
+        </div>
+        <div class="step-body">
+          <p>${s.text}</p>
+          ${timerHTML}
+          <button class="step-done-btn" onclick="markDone(${i})">${isDone ? '↩ Annuler' : '✓ Étape terminée'}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buildTimerHTML(stepIdx, totalSec) {
+  return `
+    <div class="timer-section" id="timer-section-${stepIdx}">
+      <div class="timer-label">Minuteur</div>
+      <div class="timer-display" id="timer-display-${stepIdx}">${formatTime(totalSec)}</div>
+      <div class="timer-controls">
+        <button class="timer-btn primary" onclick="startTimer(${stepIdx}, ${totalSec})">▶ Démarrer</button>
+        <button class="timer-btn" onclick="pauseTimer(${stepIdx})">⏸ Pause</button>
+        <button class="timer-btn danger" onclick="resetTimer(${stepIdx}, ${totalSec})">↺ Reset</button>
+      </div>
+      <div class="timer-progress">
+        <div class="timer-progress-bar" id="timer-bar-${stepIdx}"></div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleStep(i) { activeStep = i; renderSteps(); }
+
+function markDone(i) {
+  stepDone[i] = !stepDone[i];
+  if (stepDone[i] && i < RECIPES[currentRecipe].steps.length - 1) activeStep = i + 1;
+  renderSteps();
+  if (stepDone[i]) showToast('✓ Étape ' + (i + 1) + ' terminée');
+}
+
+// ── TIMER ──
+function formatTime(sec) {
+  if (sec >= 3600) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return `${h}h${m.toString().padStart(2, '0')}`;
+  }
+  return `${Math.floor(sec/60).toString().padStart(2,'0')}:${(sec%60).toString().padStart(2,'0')}`;
+}
+
+function startTimer(stepIdx, totalSec) {
+  if (timers[stepIdx]?.interval) clearInterval(timers[stepIdx].interval);
+  const startRemaining = timers[stepIdx]?.remaining ?? totalSec;
+  timers[stepIdx] = { remaining: startRemaining, total: totalSec, interval: null };
+  timers[stepIdx].interval = setInterval(() => {
+    timers[stepIdx].remaining--;
+    const display = document.getElementById(`timer-display-${stepIdx}`);
+    const bar = document.getElementById(`timer-bar-${stepIdx}`);
+    if (display) display.textContent = formatTime(timers[stepIdx].remaining);
+    if (bar) bar.style.width = ((totalSec - timers[stepIdx].remaining) / totalSec * 100) + '%';
+    if (timers[stepIdx].remaining <= 0) {
+      clearInterval(timers[stepIdx].interval);
+      if (display) display.textContent = '00:00';
+      if (bar) bar.style.width = '100%';
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 200, 400].forEach(delay => setTimeout(() => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.3);
+        }, delay));
+      } catch(e) {}
+      showToast('⏱ Minuteur terminé — Étape ' + (stepIdx + 1));
+    }
+  }, 1000);
+}
+
+function pauseTimer(stepIdx) {
+  if (timers[stepIdx]?.interval) { clearInterval(timers[stepIdx].interval); timers[stepIdx].interval = null; }
+}
+
+function resetTimer(stepIdx, totalSec) {
+  pauseTimer(stepIdx);
+  timers[stepIdx] = { remaining: totalSec, total: totalSec, interval: null };
+  const display = document.getElementById(`timer-display-${stepIdx}`);
+  const bar = document.getElementById(`timer-bar-${stepIdx}`);
+  if (display) display.textContent = formatTime(totalSec);
+  if (bar) bar.style.width = '0%';
+}
+
+function stopAllTimers() {
+  Object.keys(timers).forEach(k => { if (timers[k]?.interval) clearInterval(timers[k].interval); });
+  timers = {};
+}
+
+function navigateRecipe(dir) {
+  const next = currentRecipe + dir;
+  if (next >= 0 && next < RECIPES.length) showRecipe(next);
+}
+
+function updateNav() {
+  document.getElementById('prev-btn').disabled = currentRecipe === 0;
+  document.getElementById('next-btn').disabled = currentRecipe === RECIPES.length - 1;
+}
+
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+buildIndex();
+</script>
+</body>
+</html>
